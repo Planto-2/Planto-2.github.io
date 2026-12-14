@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi Shabani · Portfolio</title>
+<meta name="description" content="Engineering portfolio of Hadi Shabani: Final Year Project, internship, projects, highlights and reflection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg:#f6f6f6; --side:#ffffff; --card:#ffffff; --text:#3c3c3c; --muted:#7a7a7a;
+  --heading:#1f1f1f; --border:#e6e6e6; --accent:#7b1e3a; --accent-soft:#f6e9ed;
+  --tag-bg:#f0f0f0; --todo-bg:#fff6cc; --todo-text:#6b5600; --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --side:#1e2026; --card:#1e2026; --text:#d4d4d4; --muted:#9a9a9a;
+    --heading:#f2f2f2; --border:#2d3038; --accent:#e07a98; --accent-soft:#3a2129;
+    --tag-bg:#2a2d35; --todo-bg:#3a3315; --todo-text:#f0d878; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171b; --side:#1e2026; --card:#1e2026; --text:#d4d4d4; --muted:#9a9a9a;
+  --heading:#f2f2f2; --border:#2d3038; --accent:#e07a98; --accent-soft:#3a2129;
+  --tag-bg:#2a2d35; --todo-bg:#3a3315; --todo-text:#f0d878; --shadow:none;
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Open Sans",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:Lato,"Open Sans",sans-serif;color:var(--heading);line-height:1.3}
+h1{font-size:1.9rem;margin:0 0 .4rem}
+h2{font-size:1.35rem;margin:2rem 0 .6rem}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+img{max-width:100%;display:block}
+
+/* ============ LAYOUT (sidebar + content, Anatole-style) ============ */
+.sidebar{position:fixed;inset:0 auto 0 0;width:38%;max-width:420px;background:var(--side);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:2rem}
+.avatar{width:130px;height:130px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font:700 2.4rem Lato,sans-serif;overflow:hidden;margin-bottom:1.2rem}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.site-title{font:700 1.6rem Lato,sans-serif;color:var(--heading);margin:0}
+.tagline{color:var(--muted);margin:.4rem 0 1.2rem;max-width:280px}
+.socials{display:flex;gap:.9rem;justify-content:center;margin-bottom:1.5rem}
+.socials a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--tag-bg);color:var(--text)}
+.socials a:hover{background:var(--accent);color:#fff;text-decoration:none}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.side-foot{position:absolute;bottom:1.2rem;font-size:.8rem;color:var(--muted)}
+
+.main{margin-left:min(38%,420px);min-height:100vh;display:flex;flex-direction:column}
+.topnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:flex-end;gap:.2rem;padding:.6rem 2rem;flex-wrap:wrap}
+.topnav a{color:var(--text);font:600 .78rem "Open Sans",sans-serif;text-transform:uppercase;
+  letter-spacing:.08em;padding:.45rem .7rem;border-radius:4px}
+.topnav a:hover{text-decoration:none;color:var(--accent)}
+.topnav a.active{color:var(--accent);background:var(--accent-soft)}
+.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:50%;
+  width:34px;height:34px;cursor:pointer;margin-left:.5rem;display:grid;place-items:center}
+.theme-btn svg{width:16px;height:16px;fill:currentColor}
+.content{padding:2.5rem 2rem 3rem;max-width:860px;width:100%;flex:1}
+footer{padding:1.2rem 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* ============ PAGES ============ */
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.eyebrow{font:700 .75rem "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.08rem;color:var(--muted);margin-top:0}
+
+/* post-list entries (like the reference homepage) */
+.entry{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.4rem 1.6rem;
+  margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.entry h3{margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.03em;font-size:1rem}
+.entry h3 a{color:var(--heading)}
+.entry h3 a:hover{color:var(--accent);text-decoration:none}
+.entry p{margin:.2rem 0 .8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;font-size:.82rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{background:var(--tag-bg);border-radius:3px;padding:.1rem .5rem;font-size:.75rem;color:var(--text)}
+.cat{color:var(--accent);font-weight:600}
+.status{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  padding:.1rem .5rem;border-radius:3px;background:var(--accent-soft);color:var(--accent)}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background:var(--tag-bg);display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1rem;text-transform:uppercase;letter-spacing:.03em}
+.card-body p{margin:0;font-size:.92rem}
+.card-body .more{margin-top:auto;font-weight:600;font-size:.88rem}
+
+/* reflection blocks */
+.block{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:6px;padding:1.1rem 1.4rem;margin:1rem 0;box-shadow:var(--shadow)}
+.block h3{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1.2rem 0}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem}
+.fact span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.fact strong{color:var(--heading);font-weight:600}
+.artifacts{list-style:none;padding:0;margin:.6rem 0}
+.artifacts li{display:flex;gap:.6rem;align-items:baseline;padding:.55rem 0;border-bottom:1px dashed var(--border)}
+.artifacts li::before{content:"↗";color:var(--accent);font-weight:700}
+.back{display:inline-block;margin-bottom:1rem;font-size:.88rem;font-weight:600}
+.media{aspect-ratio:16/9;background:var(--tag-bg);border-radius:6px;display:grid;place-items:center;
+  color:var(--muted);margin:1rem 0;border:1px dashed var(--border);overflow:hidden}
+.timeline{border-left:2px solid var(--border);margin:1rem 0 1rem .4rem;padding-left:1.3rem}
+.timeline .t{position:relative;margin-bottom:1.1rem}
+.timeline .t::before{content:"";position:absolute;left:-1.72rem;top:.45rem;width:11px;height:11px;
+  border-radius:50%;background:var(--accent)}
+.timeline .when{font-size:.8rem;color:var(--muted);font-weight:600}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:.55rem 1.1rem;border-radius:4px;font-weight:600;font-size:.9rem}
+.cta:hover{text-decoration:none;opacity:.9}
+.cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* placeholder highlight — delete the class once you fill text in */
+.todo{background:var(--todo-bg);color:var(--todo-text);border-radius:3px;padding:0 .25rem}
+
+.contact{margin:1.2rem 0 0;font-size:.85rem;color:var(--muted);line-height:1.8}
+.contact a{color:var(--muted)}.contact a:hover{color:var(--accent)}
+.hl{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;padding:1.1rem 0;border-bottom:1px solid var(--border)}
+.hl h3{margin:0;font-size:1.02rem}
+.hl .when{font-size:.8rem;color:var(--muted);font-weight:600}
+.hl p{margin:.3rem 0 0}
+.related{display:inline-block;margin-top:.6rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .sidebar{position:static;width:100%;max-width:none;border-right:0;border-bottom:1px solid var(--border);padding:2rem 16px 1.5rem}
+  .side-foot{display:none}
+  .main{margin-left:0}
+  .topnav{justify-content:center;padding:.5rem 16px}
+  .content{padding:1.8rem 16px 2.5rem}
+  footer{padding:1rem 16px}
+  .avatar{width:100px;height:100px;font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <!-- To add a photo, replace the initials with: <img src="images/profile.jpg" alt="Photo of Hadi Shabani"> -->
+  <div class="avatar">HS</div>
+  <h1 class="site-title"><a href="#home" style="color:inherit">Hadi Shabani</a></h1>
+  <p class="tagline">Electrical and Computer Engineering student · American University of Beirut (MSFEA)</p>
+  <div class="tags" style="justify-content:center"><span class="tag">Electronics &amp; RF</span><span class="tag">Control Systems</span><span class="tag">Power Systems</span></div>
+  <div class="contact"><a href="mailto:his22@mail.aub.edu">his22@mail.aub.edu</a><br><a href="tel:+96170640010">+961 70640010</a><br><a href="https://www.linkedin.com/in/hadi-shabani-97090a374/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="side-foot">© <span class="yr"></span> Hadi Shabani</div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+  <nav class="topnav" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#fyp">FYP</a>
+    <a href="#internship">Internship</a>
+    <a href="#projects">Projects</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#growth">Reflection</a>
+    <a href="#about">About</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.5 5.5 0 0 1 13.4 3.1 9 9 0 0 0 12 3z"/></svg>
+    </button>
+  </nav>
+
+  <main class="content">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="page" id="page-home">
+    <p class="eyebrow">Engineering Portfolio</p>
+    <h1>Hi, I'm Hadi Shabani.</h1>
+    <p class="lead">I am an Electrical and Computer Engineering student at AUB with a 4.00+ GPA, interested in electronics, RF, control systems and power systems. My final year project designs the electronics that drive acousto-optic deflectors in neutral-atom quantum computers, and I enjoy turning theory into designs that are simulated, tested and explained clearly.</p>
+
+    <h2>Explore my work</h2>
+    <article class="entry">
+      <h3><a href="#fyp">Final Year Project</a></h3>
+      <p>Electronics and controls for acousto-optic deflectors (AODs) in neutral-atom quantum computers.</p>
+      <div class="meta"><span>2026–2027</span><span class="cat">FYP</span><div class="tags"><span class="tag">AODs</span><span class="tag">RF electronics</span><span class="tag">Quantum hardware</span></div></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#internship">Internship</a></h3>
+      <p>Estimation Engineer Intern and Site Engineer at MAN Enterprise, working on large electrical projects in the Gulf region.</p>
+      <div class="meta"><span>Summer 2026</span><span class="cat">Internship</span><div class="tags"><span class="tag">Electrical design</span><span class="tag">Site inspection</span><span class="tag">BOQ</span></div></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#projects">Projects</a></h3>
+      <p>A 1-DoF copter controller and an integrated microstrip RF receiver chain (related to my FYP), each with a short reflection.</p>
+      <div class="meta"><span class="cat">Projects</span><span>2 projects</span></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#highlights">Highlights</a></h3>
+      <p>A scholarship, a place on the Dean's Honor List every semester, teaching 300+ students and volunteering with children.</p>
+      <div class="meta"><span class="cat">Highlights</span></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#growth">Reflection &amp; Growth</a></h3>
+      <p>How these experiences connect, what I learned about myself, and where I am heading.</p>
+      <div class="meta"><span class="cat">Reflection</span></div>
+    </article>
+  </section>
+
+  <!-- ===================== FYP ===================== -->
+  <section class="page" id="page-fyp">
+    <p class="eyebrow">Final Year Project</p>
+    <h1>Electronics and Controls for AODs in Neutral-Atom Quantum Computers</h1>
+    <p class="lead">Designing and simulating the RF drive electronics that let an acousto-optic deflector steer laser tweezers precisely enough to hold and move individual atoms.</p>
+
+    <div class="facts">
+      <div class="fact"><span>Team</span><strong>Fouad John Michael, Joe Sfeir, Elie Jbiely, Hadi Shabani</strong></div>
+      <div class="fact"><span>Advisors</span><strong>Dr. Jad Atallah, Dr. Mahdi Chehimi</strong></div>
+      <div class="fact"><span>Duration</span><strong>Fall 2026 – Spring 2027</strong></div>
+    </div>
+    <div class="tags"><span class="tag">Acousto-optic deflectors</span><span class="tag">Arbitrary waveform generators</span><span class="tag">RF amplification</span><span class="tag">Signal integrity</span><span class="tag">Simulation</span></div>
+
+    <h2>The problem</h2>
+    <p>A neutral-atom quantum computer stores each qubit in a single atom held by a tiny focused laser beam, called an optical tweezer. To arrange the atoms into the pattern a computation needs, the beams must be moved quickly and accurately. An acousto-optic deflector (AOD) does this: a radio-frequency (RF) signal applied to a crystal bends the laser beam, the frequency of the signal sets the beam's angle, and its amplitude sets how strongly the atom is trapped. Driving several tones at once creates many tweezers from one device.</p>
+    <p>This puts the burden on the electronics. Noise in the RF signal can heat atoms and eject them. Distortion between tones can create unwanted extra spots. The total RF power has to be shared across all tones, which limits how deep each trap can be. The quality of the electronics therefore decides how reliable the whole machine is.</p>
+
+    <h2>Our approach</h2>
+    <p>Our project concentrates on the analogue and RF side of the system rather than on digital control logic. We study the signal chain from the arbitrary waveform generator (AWG) that creates the multi-tone waveform, through RF amplification, to the AOD itself, and we build time-domain and RF simulations of that chain to see what the AOD actually receives. One design idea under study is to split the many tones into frequency groups, each with its own amplifier, and to synchronise them before they reach the AOD, so that no single amplifier has to handle the full peak power of every tone together.</p>
+
+    <h2>Reflection</h2>
+    <div class="block"><h3>What I learned</h3><p>The project showed me that in precision systems the quality of a signal matters as much as its function. A waveform that looks correct on paper can still disturb the physics at the other end if it carries noise, distortion or timing errors, so each part of the chain has to be analysed with the end use in mind. It also taught me to read across fields: to design the electronics, I had to understand enough optics and atomic physics to know which signal properties actually matter.</p></div>
+    <div class="block"><h3>Connection to coursework &amp; practice</h3><p>The project draws on several of my courses. Applied RF Engineering and RFIC gave me the tools to reason about amplifiers, filters and S-parameters; Electronic Circuits and Control Systems helped with stability and feedback; and Quantum Computing, Modern Physics and graduate-level Quantum Mechanics gave me the background on how atoms are trapped and why precision matters. My <a href="#project-2">microstrip RF receiver chain</a> project is closely related, because it used the same ideas of controlled amplification, filtering and verification by simulation.</p></div>
+    <div class="block"><h3>Other perspectives</h3><p>The people who will use this electronics are physicists running atom experiments, and their needs shape the specification: the signal must be clean, repeatable and easy to reproduce from one run to the next. Working in a team with different backgrounds, and listening to what the experiment needs from the hardware, helped us decide what to simulate first.</p></div>
+  </section>
+
+  <!-- ===================== INTERNSHIP ===================== -->
+  <section class="page" id="page-internship">
+    <p class="eyebrow">Internship · MAN Enterprise</p>
+    <h1>Estimation Engineer Intern and Site Engineer</h1>
+    <p class="lead">Two consecutive roles at MAN Enterprise over summer 2026: first in the office preparing estimates for large construction projects in the Gulf region, then on site at the District-S project inspecting electrical systems.</p>
+
+    <h2>What I worked on</h2>
+    <div class="timeline">
+      <div class="t"><div class="when">June – July 2026 · Estimation Engineer Intern</div>Assisted with quantity take-offs, surveys and cost calculations for several large construction projects in the Gulf region. Analysed blueprints, electrical drawings and technical specifications to prepare technical reports and to improve drawings and schematics. Used RIB Candy software for bills of quantities (BOQ), quotation comparisons, planning, scheduling and project control.</div>
+      <div class="t"><div class="when">July – August 2026 · Site Engineer, District-S Project</div>Revised electrical schematics and helped improve the project's shop drawings through site inspection and measurements. Carried out inspection surveys of electrical subsystems, including Extra Low Voltage (ELV) systems. Wrote detailed reports on the state of installed power systems: generators, totalizers, ATS boards, panel boards, earthing and lightning protection systems and electrical cables. Worked with civil and mechanical engineers to resolve design constraints such as cable tray routing and supplying points for the building management system (BMS).</div>
+    </div>
+
+    <h2>Reflection</h2>
+    <div class="block"><h3>What I learned</h3><p>The two roles showed me both ends of a project. In the estimation office I saw how drawings and specifications turn into quantities and costs; on site I saw how those drawings meet reality. Measurements on site often showed small differences from the drawings, and I learned that a good engineer checks the design against what is actually installed and documents the difference clearly.</p></div>
+    <div class="block"><h3>Connection to coursework &amp; practice</h3><p>The internship applied my power systems courses directly: generators, ATS boards, earthing, lightning protection and panel boards are the equipment I studied in Power Systems (Design, Control, Protection) and Building Management Systems. Seeing them installed made the theory concrete, and reading the specifications showed how standards and safety requirements shape every design choice.</p></div>
+    <div class="block"><h3>Other perspectives</h3><p>On site I worked alongside civil and mechanical engineers, and many problems, such as routing cable trays, were shared constraints that no single discipline could solve alone. I learned to explain electrical requirements in terms the other teams could act on, and to write inspection reports that a client or contractor could follow without having been there.</p></div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="page" id="page-projects">
+    <p class="eyebrow">Projects</p>
+    <h1>Selected Projects</h1>
+    <p class="lead">Course and personal projects. Open each one for details and a reflection.</p>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <!-- Project detail pages are generated from the PROJECTS list in the script below -->
+  <section class="page" id="page-project"></section>
+
+  <!-- ===================== HIGHLIGHTS ===================== -->
+  <section class="page" id="page-highlights">
+    <p class="eyebrow">Highlights</p>
+    <h1>Highlights</h1>
+    <p class="lead">Academic achievements, teaching and community work.</p>
+
+    <div class="hl"><h3>Higher Education Scholarship (HES)</h3><div class="when">AUB · 2023 – present</div><p>I study at AUB on the Higher Education Scholarship, with a cumulative GPA of 4.00+ out of 4.00.</p></div>
+    <div class="hl"><h3>Dean's Honor List, every semester</h3><div class="when">AUB · 2023 – present</div><p>I have been placed on the Dean's Honor List in every semester so far.</p></div>
+    <div class="hl"><h3>Teaching Assistant, Electronics I and II</h3><div class="when">AUB · August 2025 – present</div><p>I support over 300 students with recitation sessions, demonstrating concepts in PSpice, LTspice and KiCad, preparing problem-solving material and occasionally leading practice sessions before major exams for the Fundamentals of Circuit Analysis and Analogue Signal Processing courses. Teaching has taught me to break a hard idea into steps that a student can follow on their own.</p></div>
+    <div class="hl"><h3>Volunteer at Dar Al-Aytam</h3><div class="when">Al Bashura Center, Beirut · September 2023 – present</div><p>I run recreational activities for children aged 6 to 14, tutor students in grades 8 to 12 in maths, physics, chemistry and English, and lead SAT revision sessions for older students, guiding them to useful online resources and books. I also help with data entry, report writing and translation, photo editing and poster design.</p></div>
+  </section>
+
+  <!-- ===================== REFLECTION & GROWTH ===================== -->
+  <section class="page" id="page-growth">
+    <p class="eyebrow">Reflection &amp; Growth</p>
+    <h1>Looking Back, Looking Forward</h1>
+    <p class="lead">How my FYP, internship and projects fit together, and what I'm taking with me.</p>
+
+    <h2>Strengths</h2>
+    <div class="block">
+      <p><strong>Modelling and verifying before building.</strong> In my copter and RF projects I built models and simulations first (Simulink, ADS) and used them to check performance, for example through S-parameter and harmonic balance simulations, before trusting a design.</p>
+      <p><strong>Explaining technical ideas.</strong> As a teaching assistant for 300+ students in Electronics I and II, I learned to explain circuits with simulations and worked examples that students can follow step by step.</p>
+      <p><strong>Consistency.</strong> I have kept a 4.00+ GPA and a place on the Dean's Honor List every semester while teaching and volunteering.</p>
+    </div>
+
+    <h2>Challenges</h2>
+    <div class="block">
+      <p><strong>Making a model match the real system.</strong> In the 1-DoF copter, a controller that works in Simulink still has to cope with the real hardware, with delays, noise and disturbances. Designing for disturbance rejection taught me to test controllers against imperfect conditions and not only against the ideal model.</p>
+      <p><strong>Working between disciplines.</strong> On site, electrical work depends on civil and mechanical constraints, and in my FYP the electronics depend on optics and atomic physics. I learned to ask what the other discipline needs from my part and to state clearly what I need from theirs.</p>
+    </div>
+
+    <h2>Connecting the experiences</h2>
+    <div class="block"><p>My experiences built on each other. Control Systems and the 1-DoF copter taught me to model a system and design a controller that is fast, accurate and robust. The microstrip RF project taught me how to design, tune and verify RF chains with amplification and filtering. My internship at MAN Enterprise showed me how electrical designs are specified, built and inspected in the real world. Together they led to my FYP, where RF electronics, control thinking and careful verification come together to drive the hardware of a quantum computer. Teaching and volunteering taught me to communicate all of this clearly to people with different levels of background.</p></div>
+
+    <h2>Applying a lesson to a new situation</h2>
+    <div class="block"><p>In the RF receiver project I learned to check a design in several ways, using S-parameter and harmonic balance simulations to confirm that it behaves as intended, and not just trusting one result. I now apply the same habit in my FYP: before building anything, we simulate the signal chain from the waveform generator to the AOD in the time domain and in the RF domain, so that problems such as distortion between tones or amplifier limits show up in the model instead of in the experiment.</p></div>
+
+    <h2>Where I'm heading</h2>
+    <div class="block"><p>I want to build a career in electrical engineering, working on systems where performance depends on getting the electronics right, whether in power, RF or advanced hardware such as quantum technologies. My FYP is a first step in that direction. The habits I built here (model first, verify carefully, work across disciplines and explain clearly) are the ones I will carry into graduate study or industry.</p></div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="page" id="page-about">
+    <p class="eyebrow">About</p>
+    <h1>About Me</h1>
+    <p class="lead">I'm Hadi Shabani, an Electrical and Computer Engineering student at the American University of Beirut. I like understanding how electrical systems work, from power grids to RF circuits, and building models that predict how they behave.</p>
+
+    <h3>Education</h3>
+    <div class="timeline">
+      <div class="t"><div class="when">August 2023 – May 2027</div><strong>Bachelor of Electrical and Computer Engineering</strong>, American University of Beirut<br>Higher Education Scholarship (HES) · Cumulative GPA 4.00+/4.00 · Dean's Honor List every semester<br>Relevant coursework: Electric Machines, Advanced Power Systems Analysis, Power Systems (Design, Control, Protection), Energy Storage and Sustainable Systems, Renewable Energy Systems, Power Electronics, Building Management Systems, Control Systems, Applied Radio Frequency Engineering, RFIC, Electronic Circuits, Computer Hardware and Organization, Quantum Computing, Modern Physics and graduate-level Quantum Mechanics</div>
+    </div>
+
+    <h3>Skills</h3>
+    <div class="tags"><span class="tag">Python</span><span class="tag">C/C++</span><span class="tag">MATLAB</span><span class="tag">Verilog</span><span class="tag">RISC-V Assembly</span><span class="tag">Bash</span><span class="tag">Simulink</span><span class="tag">Keysight ADS</span><span class="tag">SPICE</span><span class="tag">LabVIEW</span><span class="tag">MultiSIM</span><span class="tag">Ansys</span><span class="tag">PowerWorld</span><span class="tag">AutoCAD</span><span class="tag">Revit</span><span class="tag">KiCad</span><span class="tag">IBM SPSS</span><span class="tag">Arch Linux</span><span class="tag">LaTeX</span><span class="tag">Microsoft Office</span></div>
+
+    <h3>Languages</h3>
+    <p>English (fluent) · Arabic (native)</p>
+
+    <h3>What I care about</h3>
+    <p>Designs that are modelled, verified and explained clearly, and sharing what I learn: through teaching electronics to hundreds of students and volunteering with children.</p>
+
+    <h3>Contact</h3>
+    <p><a href="mailto:his22@mail.aub.edu">his22@mail.aub.edu</a><br><a href="tel:+96170640010">+961 70640010</a><br><a href="https://www.linkedin.com/in/hadi-shabani-97090a374/" target="_blank" rel="noopener">linkedin.com/in/hadi-shabani-97090a374</a></p>
+  </section>
+
+  </main>
+
+  <footer>
+    <span>© <span class="yr"></span> Hadi Shabani</span>
+    <span>FYP Digital Portfolio · MSFEA, American University of Beirut</span>
+  </footer>
+</div>
+
+<script>
+/* ============ EDIT YOUR PROJECTS HERE ============
+   Add as many as you like (at least 3 required).
+   Each one gets its own page automatically at #project-<id>. */
+const PROJECTS = [
+  { id:"1", title:"Modeling and Control of a 1-DoF Copter", course:"Team project", date:"Sep – Nov 2025", status:"Finished",
+    summary:"Modelled a propeller on a rotating arm and designed controllers that hold the arm at a reference angle, even with disturbances.", image:"", tags:["MATLAB Simulink","ESP32","Control systems","Modelling"],
+    overview:"With a team, I modelled and designed the control system of a propeller attached to a rotating arm (a one degree of freedom copter). We developed a mechanical model and an electrical model to describe how the copter behaves, then designed several controllers in MATLAB Simulink, connected through an ESP32 microcontroller, to bring the arm to a chosen angle quickly, accurately and robustly, including rejecting disturbances.",
+    role:"[Describe your part: for example the mechanical or electrical model, the controller design, the ESP32 interface or testing.]",
+    learned:"A controller that works in simulation still has to deal with real delays, noise and disturbances. Building several controllers and comparing them taught me to judge a design by speed, accuracy and robustness together, and not by one of them alone.",
+    connection:"The project applied the modelling and control methods from Control Systems to a real device. It is also directly useful for my FYP, where the electronics that drive the AOD need to hold precise, stable values.",
+    perspectives:"[Add one sentence on how teammates, your instructor or the people who would use such a system shaped your design.]" },
+  { id:"2", title:"Integrated Microstrip RF Network and Receiver Chain", course:"RF engineering project", date:"Oct – Nov 2025", status:"Finished",
+    summary:"Designed and simulated a complete microstrip RF system in ADS: a phase-controlled 1-to-4 network, a 3.6 GHz amplifier, a mixer and a low-pass filter. Related to my FYP.", image:"", tags:["Keysight ADS","Microstrip","RF design","S-parameters"],
+    overview:"I built an RF system on FR4 microstrip in Keysight ADS. It started with a 1-to-4 network with controlled phase shifts and band-pass filtering, using Wilkinson dividers and couplers. I then designed a 3.6 GHz balanced broadband amplifier and a mixer that down-converts the signal to a 400 MHz intermediate frequency, and implemented an optimised 5th-order microstrip low-pass filter. I tuned and verified each part with ADS RF libraries and S-parameter simulations, completed the RF layout with transmission-line routing, and validated the performance with S-parameter and harmonic balance simulations.",
+    role:"[Describe your part: for example which blocks you designed, tuned or laid out, and whether you worked alone or in a team.]",
+    learned:"RF design is about the whole chain, not single parts: each block loads and distorts its neighbours, so a filter or an amplifier cannot be judged alone. I learned to tune a design with simulation, to read S-parameters and to confirm the result with harmonic balance analysis before trusting it.",
+    connection:"The project used what I learned in Applied RF Engineering and RFIC. It is closely related to my FYP: the AOD is driven by an amplified RF signal, and the same concerns apply there, including amplifier behaviour, filtering, distortion between several tones and the need to verify the chain by simulation before building it.",
+    perspectives:"[Add one sentence on feedback from your instructor, teammates or the intended user that changed your design.]" }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Text still wrapped in [brackets] is highlighted so you can spot unfilled placeholders.
+const fill = s => s == null ? "" : /^\[.*\]$/.test(s) ? `<span class="todo">${esc(s)}</span>` : esc(s);
+const tagsHtml = t => `<div class="tags">${(t || []).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+
+document.getElementById("projectGrid").innerHTML = PROJECTS.map(p => `
+  <article class="card">
+    <a class="thumb" href="#project-${p.id}">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">` : esc(p.tags && p.tags[0] || "")}</a>
+    <div class="card-body">
+      <div class="meta"><span class="status">${esc(p.status)}</span><span>${fill(p.course)}</span></div>
+      <h3><a href="#project-${p.id}" style="color:inherit">${fill(p.title)}</a></h3>
+      <p>${fill(p.summary)}</p>
+      ${tagsHtml(p.tags)}
+      ${p.id==="2" ? `<span class="related">Related to my FYP</span>` : ""}
+      <a class="more" href="#project-${p.id}">Read more →</a>
+    </div>
+  </article>`).join("");
+
+function renderProject(p){
+  document.getElementById("page-project").innerHTML = `
+    <a class="back" href="#projects">← All projects</a>
+    <p class="eyebrow">Project</p>
+    <h1>${fill(p.title)}</h1>
+    <div class="meta" style="margin-bottom:.8rem"><span class="status">${esc(p.status)}</span><span>${fill(p.course)}</span>${p.date ? `<span>${fill(p.date)}</span>` : ""}</div>
+    ${tagsHtml(p.tags)}
+    ${p.image ? `<div class="media"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div>` : ""}
+    <h2>Overview</h2><p>${fill(p.overview)}</p>
+    <h2>My role</h2><p>${fill(p.role)}</p>
+    <h2>Reflection</h2>
+    ${p.learned ? `<div class="block"><h3>What I learned</h3><p>${fill(p.learned)}</p></div>` : ""}
+    ${p.connection ? `<div class="block"><h3>Connection to coursework &amp; practice</h3><p>${fill(p.connection)}</p></div>` : ""}
+    ${p.perspectives ? `<div class="block"><h3>Other perspectives</h3><p>${fill(p.perspectives)}</p></div>` : ""}`;
+}
+
+/* ============ ROUTER ============ */
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  let page = h, navKey = h;
+  if (h.startsWith("project-")) {
+    const p = PROJECTS.find(x => "project-" + x.id === h);
+    if (p) { renderProject(p); page = "project"; navKey = "projects"; } else { page = navKey = "projects"; }
+  }
+  if (!document.getElementById("page-" + page)) page = navKey = "home";
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + page));
+  document.querySelectorAll(".topnav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + navKey));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ============ THEME TOGGLE ============ */
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch(e){}
+document.getElementById("themeBtn").onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch(e){}
+};
+document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
